@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>GLB Loop Check · Kanokeine Tools</title>
+<style>__CSS__</style>
+</head>
+<body>
+<main>
+<header><span class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="#1d4e52" d="M0 0h32v32H0z"/><path fill="#cfed79" d="M7 16a9 9 0 1 1 9 9v-4a5 5 0 1 0-5-5h4l-6 7-6-7z"/></svg>Kanokeine Tools</span><div><span class="mono" id="version">1.0  /  GLB 2.0</span><button type="button" id="lang">中文</button></div></header>
+<section class="hero" id="drop">
+  <div class="intro">
+    <div class="caps" data-i="offline">LOCAL FILES ONLY</div>
+    <h1>GLB Loop Check</h1><p data-i="lead"></p>
+    <div class="actions"><button type="button" id="choose" class="prime" data-i="pick">Open a GLB</button><button type="button" id="reset" data-i="reset">Try Bell 07</button></div>
+    <input type="file" accept=".glb,model/gltf-binary" id="file" hidden>
+    <small data-i="limit"></small>
+  </div>
+  <div class="figure">
+    <svg viewBox="0 0 400 245" aria-hidden="true"><g fill="none" stroke="#6faaa4"><ellipse cx="200" cy="199" rx="116" ry="25"/><ellipse cx="200" cy="199" rx="158" ry="36" opacity=".5"/><ellipse cx="200" cy="199" rx="191" ry="46" opacity=".25"/></g><path d="M18 30h17M26.5 22v16M369 30h17M377.5 22v16" stroke="#86c5ba"/></svg>
+    <picture><source media="(prefers-reduced-motion:reduce)" srcset="__STILL__"><img id="bell" src="__ANIM__" width="256" height="256" alt="Bell 07"></picture>
+    <span class="mono">BELL 07</span>
+    <button type="button" id="still" class="mini"></button>
+  </div>
+</section>
+<p id="error" role="alert" hidden></p>
+<section id="dashboard">
+<div class="bar">
+  <div><span id="origin" class="caps"></span><h2 id="name" dir="auto"></h2></div>
+  <div class="actions">
+    <label><span data-i="rate"></span> <select id="fps" aria-label="fps"><option>24</option><option selected>30</option><option>48</option><option>60</option><option>120</option></select></label>
+    <button type="button" id="save" data-i="save">Report ↓</button>
+  </div>
+</div>
+<div id="metrics" aria-live="polite"></div>
+<div class="work">
+  <section class="list">
+    <div class="row"><h3 data-i="clips">Clips</h3><label class="filter"><input type="checkbox" id="flagged"><span data-i="only"></span></label></div>
+    <div id="clips"></div><div id="pages"></div>
+  </section>
+  <section class="detail">
+    <div id="detail"></div>
+    <div id="rows"></div>
+    <div id="more"></div>
+  </section>
+</div>
+</section>
+<div class="bottom">
+  <section><p class="caps" data-i="demo"></p><h2 data-i="bellTitle"></h2><p data-i="bellText"></p><button id="sampleFile" type="button" data-i="glb">Bell-07.glb ↓</button></section>
+  <section><p class="caps" data-i="case"></p><h2>Buoypost</h2><p data-i="caseText"></p><a href="https://github.com/KanoKeine/glb-loop-check/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" data-i="reel"></a></section>
+</div>
+<details><summary data-i="help"></summary><div id="explain"></div></details>
+<details><summary>MIT License</summary><pre style="white-space:pre-wrap;font-size:13px">__NOTICE__</pre></details>
+<footer><span>Kanokeine Tools · MIT · 2026</span><a target="_blank" href="https://github.com/KanoKeine/glb-loop-check" rel="noopener noreferrer" data-i="code"></a></footer>
+</main>
+<script id="model" type="application/octet-stream">__EXAMPLE__</script>
+<script>__READ__</script>
+<script>__CHECK__</script>
+<script>__VIEW__</script>
+</body></html>
