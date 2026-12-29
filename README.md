@@ -1,5 +1,7 @@
 # GLB Loop Check
 
+[Open the free checker in a browser](https://kanokeine.github.io/glb-loop-check/check.html) · [Compare original and edited animations frame by frame](https://kanokeine.github.io/glb-loop-check/) · [Seven-clip workshop guide](lab/README.md)
+
 [Download the offline app](https://github.com/KanoKeine/glb-loop-check/releases/download/v1.0.0/GLB-Loop-Check-1.0.html) · [Example GLB](examples/Bell-07.glb) · [中文](docs/zh.md) · [All files](https://github.com/KanoKeine/glb-loop-check/releases/tag/v1.0.0)
 
 <img src="examples/Bell-07.webp" width="235" align="right" alt="An orange signal buoy with a turning beacon and a small brass bell">

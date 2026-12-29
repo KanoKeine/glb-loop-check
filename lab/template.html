@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src __CSP__; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Fix a GLB animation loop · Bell 07 workshop</title>
+<meta name="description" content="Compare three GLB loop problems frame by frame in a free 3D example. Inspect root drift, bell rotation and STEP holds. Download the animated buoy or check your own file locally.">
+__META__
+<style>__STYLE__</style>
+</head>
+<body>
+<main>
+<header><a href="https://github.com/KanoKeine/glb-loop-check" class="identity" target="_blank" rel="noopener noreferrer"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#124947"/><path fill="#d4f286" d="M7 16a9 9 0 1 1 9 9v-4a5 5 0 1 0-5-5h4l-6 7-6-7z"/></svg>Kanokeine Tools</a>
+<div class="actions"><button id="language">中文</button><a class="cta" href="__CHECK__" data-label="check">Check my GLB ↗</a></div></header>
+<section class="intro">
+<div><div class="cap" data-label="intro">GLB LOOP CHECK  /  BELL 07</div>
+<h1 data-label="title">Catch the jump at the loop.</h1><p data-label="lead">Move across the seam in a two-second animation. Compare the original take with one possible edit.</p></div>
+<a href="#model" class="download" data-label="go">Get the model ↓</a>
+</section>
+<section class="lab" aria-labelledby="labname">
+<h2 id="labname" class="sr" data-label="pick">Choose a loop</h2>
+<nav id="cases"><button id="case1" data-label="drift" aria-pressed="true">01　Drift</button><button id="case2" data-label="turn" aria-pressed="false">02　Reversal</button><button id="case3" data-label="step" aria-pressed="false">03　STEP reset</button><button id="case0" data-label="clean" aria-pressed="false">04　Full turn</button></nav>
+<div class="pair">
+  <section class="side v1">
+  <div class="head"><b id="leftLabel">Original</b><span id="aName">Drift 60 mm</span></div>
+  <canvas width="680" height="440" id="left" aria-hidden="true"></canvas>
+  <div class="meter"><span id="aMetric">Float / X</span><span id="aVal"></span></div>
+  </section>
+  <section class="side v2">
+  <div class="head"><b id="rightLabel">Edit</b><span id="bName">Float in place</span></div>
+  <canvas width="680" height="440" id="right" aria-hidden="true"></canvas>
+  <div class="meter"><span id="bMetric">Float / X</span><span id="bVal"></span></div>
+  </section>
+</div>
+<div class="rail">
+  <div class="buttons"><button id="play" data-label="play" class="play">Play</button><button id="prev">−1</button><button id="next">+1</button></div>
+  <div class="timeline">
+    <span class="timelineTick" aria-hidden="true"></span>
+    <input id="frame" type="range" min="-30" max="30" value="-1" step="1">
+    <div class="ticks" aria-hidden="true"><span>−1 s</span><button id="zero" data-label="seam">Seam</button><span>+1 s</span></div>
+  </div>
+  <div class="time"><span id="counter"></span><button id="speed">0.5×</button></div>
+</div>
+</section>
+<section class="notes" aria-live="polite"><article><div class="cap notice" data-label="seen">In the original</div><h2 id="signal"></h2><p id="diagnosis"></p></article>
+<article><div class="cap" id="idea"></div><h2 id="action"></h2><p id="explain"></p></article></section>
+<section class="files" id="model">
+<div class="spec"><div class="cap">Bell 07　/　GLB 2.0</div><h2 data-label="fileTitle">Take the buoy apart.</h2><p data-label="fileInfo">Seven animations, four nodes and one MIT-licensed model. Use the first clip for a regular loop. The next three are deliberate tests.</p>
+<div class="actions"><button class="cta" id="get" data-label="dl">Download GLB ↓</button><a href="https://github.com/KanoKeine/glb-loop-check/tree/main/lab" target="_blank" rel="noopener noreferrer" data-label="code">Source ↗</a></div></div>
+<div class="spec"><div class="cap" data-label="related">Check another model</div><h2 data-label="inspect">Find the node that moves.</h2>
+<p data-label="private">Open a local GLB in the free checker. Review end gaps, rotation changes and held poses. Files stay on your device.</p>
+<div class="actions"><a href="__CHECK__" class="cta" data-label="check">Check my GLB ↗</a>
+<a href="https://github.com/KanoKeine/glb-loop-check/blob/main/docs/method.md" target="_blank" rel="noopener noreferrer" data-label="method">Method ↗</a></div></div>
+</section>
+<section class="last"><p data-label="field">See the same checks on 36 character clips, including a crab with a change in leg speed.</p><a href="https://github.com/KanoKeine/glb-loop-check#production-example" target="_blank" rel="noopener noreferrer" data-label="example">View the production example ↗</a></section>
+<details><summary>MIT License</summary><pre>__LICENSE__</pre></details>
+<footer><span>Kanokeine Tools　/　2026</span><span data-label="credit">Original example built with AI assistance</span></footer>
+</main>
+<noscript>Turn on JavaScript to see the side-by-side animation. The model is available in the <a href="https://github.com/KanoKeine/glb-loop-check/tree/main/examples">examples directory</a>.</noscript>
+<script id="embedded" type="application/octet-stream">__MODEL__</script>
+<script>__READER__</script><script>__ANALYZE__</script><script>__STAGE__</script><script>__VIEW__</script>
+</body>
+</html>

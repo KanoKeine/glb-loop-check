@@ -1,5 +1,7 @@
 # GLB 动画循环检查
 
+[在线检查本机 GLB](https://kanokeine.github.io/glb-loop-check/check.html) · [逐帧对照三种问题和修改示例](https://kanokeine.github.io/glb-loop-check/) · [七段动作教学版](../lab/README.md)
+
 [下载离线单页](https://github.com/KanoKeine/glb-loop-check/releases/download/v1.0.0/GLB-Loop-Check-1.0.html) · [航标样例](../examples/Bell-07.glb) · [逐动作检测表](couriers.csv)
 
 下载 HTML 文件，保存在电脑上，用浏览器打开。可在右上角切换中文。把一个 GLB 拖进页面，选择动作，再点具体节点。图表左边是结尾，右边是开头，纵轴是该时刻与起始姿势的距离。航标始终是示例动画。如需看自己的角色，请在目标引擎里回放。

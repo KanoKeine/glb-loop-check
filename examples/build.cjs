@@ -8,6 +8,7 @@ const cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a];
 const dir=a=>mul(a,1/Math.hypot(...a));
 const spin=(axis,angle)=>[...mul(axis,Math.sin(angle/2)),Math.cos(angle/2)];
 const at=(o,u,a,v,b)=>add(add(o,mul(u,a)),mul(v,b));
+const workshop=require.main===module&&process.argv.includes('--workshop');
 const paint={
   Ink:'142f42', Iron:'365669', Sea:'008d89', Orange:'f25125',
   Cream:'ffecc5', Gold:'ffb432', Lens:'acf9dc', Dark:'092733'
@@ -85,6 +86,11 @@ for(let j of [-1,1]) {
 turn('Iron',[0,.43,.222],.08,.02,.08,12,Z);
 turn('Ink',[0,.43,.239],.065,.018,.062,12,Z);
 turn('Lens',[0,.43,.255],.043,.011,.038,12,Z);
+if(workshop){
+  // Extra clearance for the bell when the camera is close.
+  block('Ink',[.418,.284,0],.214,.046,.082);
+  turn('Iron',[.494,.30,0],.043,.025,.036,10);
+}
 finish('Float',[0,0,0],[1,2,3]);
 lathe('Ink',0,.104,.055);
 lathe('Lens',.055,.13,.18,.13,12);
@@ -109,7 +115,7 @@ finish('Pennant',[-.332,.305,0]);
 lathe('Ink',.02,.03,.314,.03,8);lathe('Gold',.31,.092,.029,.075,10);
 lathe('Gold',.195,.085,.10,.046,10);lathe('Orange',.175,.102,.028,.096,10);
 lathe('Dark',.14,.028,.043,.028,8);
-finish('Bell',[.334,.31,0]);
+finish('Bell',[workshop ? .494 : .334,.31,0]);
 
 function take(name, rows){
   const samplers=[],channels=[];
@@ -132,6 +138,14 @@ take('Harbor bob',[
 take('Drift 60 mm',[[0,'translation','LINEAR',[0,.5,1,1.5,2],t=>[.03*t,0,0]]]);
 take('Bell reversal',[[3,'rotation','LINEAR',[0,.5,1,1.5,2],t=>spin(Z,.35*(1-Math.abs(t-1)))]]);
 take('Flag reset',[[2,'rotation','STEP',[0,.5,1,1.5,2],t=>spin(Y,t===2?0:t*.28)]]);
+// The optional workshop version keeps all four original clips unchanged.
+// These alternatives are specific to this example. Deliberate root motion,
+// stylized reversals and stepped motion may be correct in a different asset.
+if(workshop){
+  take('Float in place',[[0,'translation','LINEAR',circle,t=>[.03*(1-Math.cos(pi*t)),0,0]]]);
+  take('Bell eased',[[3,'rotation','LINEAR',circle,t=>spin(Z,.175*(1-Math.cos(pi*t)))]]);
+  take('Pennant held',[[2,'rotation','STEP',[0,.4,.8,1.2,1.6,2],(_,i)=>spin(Y,[0,.14,.28,.14,0,0][i])]]);
+}
 doc.buffers[0].byteLength=len;
 const src=Buffer.from(JSON.stringify(doc),'utf8');
 const json=Buffer.concat([src,Buffer.alloc((4-src.length%4)%4,32)]);
@@ -141,5 +155,5 @@ function ints(...values){
 }
 const glb=Buffer.concat([ints(0x46546c67,2,28+json.length+len,json.length,0x4E4F534A),
                          json,ints(len,0x004E4942),...parts]);
-if(require.main===module)fs.writeFileSync(path.join(__dirname,'Bell-07.glb'),glb);
+if(require.main===module)fs.writeFileSync(path.join(__dirname,workshop?'Bell-07-Workshop.glb':'Bell-07.glb'),glb);
 module.exports=glb;
